@@ -341,17 +341,25 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 13px;
+      padding: 7px 10px;
       border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
       font: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
+      margin-left: auto;
       cursor: pointer;
     }
     .hero-share:hover { background: rgba(255, 255, 255, 0.2); }
+    .exam-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
     .hero-content {
       display: flex;
       align-items: center;
@@ -554,10 +562,10 @@
       header { border-radius: 22px; }
       .hero-top { flex-wrap: wrap; }
       .hero-date { margin-left: auto; }
-      .hero-share { order: 3; }
       .hero-content { flex-direction: column-reverse; align-items: flex-start; gap: 24px; margin-top: 24px; }
       .portrait-frame { flex-basis: 176px; width: 176px; height: 176px; }
       .hero-date { font-size: 11px; }
+      .exam-row { flex-wrap: wrap; }
       .badge-row { gap: 7px; }
       .badge { font-size: 12px; }
       .grid { grid-template-columns: 1fr 1fr; gap: 9px; }
@@ -571,6 +579,95 @@
       .section-heading { align-items: flex-start; }
       .share-button { min-height: 38px; padding: 8px 10px; font-size: 12px; }
       .share-button .share-label { display: none; }
+    }
+    :root {
+      --palette-cream: #F5E8B8;
+      --palette-pink: #F0A3BF;
+      --palette-lilac: #CA8DD9;
+      --palette-purple: #7F75BF;
+      --palette-blue: #84A6E0;
+      --palette-ink: #302a49;
+      --palette-deep: #514a78;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 8% 0%, rgba(240, 163, 191, 0.4), transparent 34rem),
+        var(--palette-cream);
+      color: var(--palette-ink);
+    }
+    header {
+      background:
+        linear-gradient(125deg, rgba(36, 29, 59, 0.42), rgba(36, 29, 59, 0.36)),
+        linear-gradient(115deg, var(--palette-pink) 0%, var(--palette-lilac) 37%, var(--palette-purple) 70%, var(--palette-blue) 100%);
+      box-shadow: 0 22px 50px rgba(81, 74, 120, 0.22);
+    }
+    .brand-mark, .eyebrow { color: var(--palette-cream); }
+    .hero-share { background: rgba(255, 255, 255, 0.12); }
+    .hero-share:hover { background: rgba(255, 255, 255, 0.22); }
+    .muted { color: #625b78; }
+    .winner-badge {
+      background: var(--palette-cream);
+      color: var(--palette-ink);
+    }
+    section {
+      border-color: rgba(127, 117, 191, 0.2);
+      box-shadow: 0 8px 26px rgba(81, 74, 120, 0.09);
+    }
+    h2, .section-heading { border-color: rgba(127, 117, 191, 0.2); }
+    h2 { color: var(--palette-ink); }
+    h2 i, .sub-group-title { color: var(--palette-purple); }
+    .share-button, .expand-btn {
+      border-color: var(--palette-deep);
+      background: var(--palette-deep);
+      color: #fff;
+    }
+    .share-button:hover, .expand-btn:hover { background: #40385f; }
+    .score-box {
+      border-color: rgba(202, 141, 217, 0.5);
+      background: linear-gradient(135deg, var(--palette-cream), rgba(240, 163, 191, 0.42));
+    }
+    .score, .score small { color: var(--palette-deep); }
+    .status-pill { background: var(--palette-deep); }
+    .kpi-green {
+      border-color: rgba(127, 117, 191, 0.3);
+      background: rgba(202, 141, 217, 0.18);
+      color: var(--palette-deep);
+    }
+    .kpi-red {
+      border-color: rgba(240, 163, 191, 0.55);
+      background: rgba(240, 163, 191, 0.2);
+      color: #79465e;
+    }
+    .kpi-blue {
+      border-color: rgba(132, 166, 224, 0.5);
+      background: rgba(132, 166, 224, 0.18);
+      color: #40527c;
+    }
+    .kpi-amber {
+      border-color: rgba(245, 232, 184, 0.95);
+      background: rgba(245, 232, 184, 0.45);
+      color: var(--palette-deep);
+    }
+    .sub-card, .sub-group, .check-item {
+      border-color: rgba(127, 117, 191, 0.2);
+      background: rgba(202, 141, 217, 0.08);
+    }
+    .sub-marks {
+      background: rgba(202, 141, 217, 0.2);
+      color: var(--palette-deep);
+    }
+    .bar { background: rgba(127, 117, 191, 0.16); }
+    .bar i { background: var(--palette-purple); }
+    th { background: rgba(245, 232, 184, 0.58); color: var(--palette-ink); }
+    td, th { border-color: rgba(127, 117, 191, 0.16); }
+    .check-item input { accent-color: var(--palette-purple); }
+    a { color: var(--palette-deep); }
+    .footer-credit { color: var(--palette-deep); }
+    footer { color: #625b78; }
+    .share-status {
+      border-color: rgba(127, 117, 191, 0.3);
+      color: var(--palette-ink);
+      box-shadow: 0 12px 35px rgba(81, 74, 120, 0.2);
     }
     @media print {
       body { background: white; }
@@ -586,14 +683,16 @@
     <div class="hero-top">
       <span class="brand-mark"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
       <span>शिवराज · नवोदय २०२६</span>
-      <button class="hero-share" type="button" onclick="shareReport()"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> अहवाल शेअर करा</button>
       <span class="hero-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> २८ नोव्हेंबर २०२६</span>
     </div>
     <div class="hero-content">
       <div class="hero-copy">
         <p class="eyebrow"><i class="fa-solid fa-star" aria-hidden="true"></i> जवाहर नवोदय विद्यालय प्रवेश परीक्षा</p>
         <h1 class="student-name">शिवराज संजय चौधरी</h1>
-        <p class="exam-title">इयत्ता ६ वी · प्रवेश परीक्षा निकाल</p>
+        <div class="exam-row">
+          <p class="exam-title">इयत्ता ६ वी · प्रवेश परीक्षा निकाल</p>
+          <button class="hero-share" type="button" onclick="shareReport()"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> अहवाल शेअर करा</button>
+        </div>
         <div class="badge-row">
           <span class="badge"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> जिल्हा: जालना</span>
           <span class="badge"><i class="fa-solid fa-tag" aria-hidden="true"></i> प्रवर्ग: OBC</span>
@@ -1015,17 +1114,21 @@
     if (!context) throw new Error('Canvas is unavailable in this browser.');
 
     const background = context.createLinearGradient(0, 0, 1200, 630);
-    background.addColorStop(0, '#123b31');
-    background.addColorStop(1, '#276a51');
+    background.addColorStop(0, '#F0A3BF');
+    background.addColorStop(0.37, '#CA8DD9');
+    background.addColorStop(0.7, '#7F75BF');
+    background.addColorStop(1, '#84A6E0');
     context.fillStyle = background;
     context.fillRect(0, 0, canvas.width, canvas.height);
+    context.fillStyle = 'rgba(36,29,59,0.38)';
+    context.fillRect(0, 0, canvas.width, canvas.height);
 
-    context.fillStyle = 'rgba(255,255,255,0.08)';
+    context.fillStyle = 'rgba(245,232,184,0.12)';
     context.beginPath();
     context.arc(1040, 80, 260, 0, Math.PI * 2);
     context.fill();
 
-    context.fillStyle = '#e9c879';
+    context.fillStyle = '#F5E8B8';
     context.font = "700 24px 'Nirmala UI', 'Noto Sans Devanagari', sans-serif";
     context.fillText('जवाहर नवोदय विद्यालय प्रवेश परीक्षा', 72, 76);
 
@@ -1042,7 +1145,7 @@
     context.fill();
 
     let y = 298;
-    context.fillStyle = '#e9c879';
+    context.fillStyle = '#F5E8B8';
     context.font = "700 25px 'Nirmala UI', 'Noto Sans Devanagari', sans-serif";
     y = drawWrappedText(context, details.title, 104, y, 650, 37, 2);
 
@@ -1089,7 +1192,7 @@
     context.drawImage(portrait, cropX, cropY, cropWidth, cropHeight, 858, 174, 270, 310);
     context.restore();
 
-    context.fillStyle = '#e9c879';
+    context.fillStyle = '#F5E8B8';
     context.beginPath();
     context.roundRect(914, 466, 158, 48, 24);
     context.fill();
@@ -1186,8 +1289,8 @@
     const shareButton = document.createElement('button');
     shareButton.type = 'button';
     shareButton.className = 'share-button';
-    shareButton.setAttribute('aria-label', `${heading.textContent.trim()} WhatsApp किंवा Snapchat वर शेअर करा`);
-    shareButton.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><i class="fa-brands fa-snapchat" aria-hidden="true"></i><span class="share-label">शेअर करा</span>';
+    shareButton.setAttribute('aria-label', `${heading.textContent.trim()} WhatsApp वर शेअर करा`);
+    shareButton.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="share-label">शेअर करा</span>';
     shareButton.addEventListener('click', () => shareSection(shareButton));
     heading.before(headingRow);
     headingRow.append(heading, shareButton);

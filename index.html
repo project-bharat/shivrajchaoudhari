@@ -337,6 +337,21 @@
       font-size: 12px;
       letter-spacing: 0;
     }
+    .hero-share {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hero-share:hover { background: rgba(255, 255, 255, 0.2); }
     .hero-content {
       display: flex;
       align-items: center;
@@ -373,12 +388,13 @@
       color: #f3f7f2;
     }
     .portrait-frame {
-      flex: 0 0 184px;
-      width: 184px;
-      height: 184px;
-      padding: 6px;
+      position: relative;
+      flex: 0 0 224px;
+      width: 224px;
+      height: 224px;
+      padding: 7px;
       border: 1px solid rgba(255, 255, 255, 0.48);
-      border-radius: 50%;
+      border-radius: 24px;
       background: rgba(255, 255, 255, 0.13);
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
     }
@@ -386,9 +402,27 @@
       display: block;
       width: 100%;
       height: 100%;
-      border-radius: 50%;
+      border-radius: 18px;
       object-fit: cover;
-      object-position: center 34%;
+      object-position: center 30%;
+    }
+    .winner-badge {
+      position: absolute;
+      right: 50%;
+      bottom: -13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      background: #e9c879;
+      color: #3c3011;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      transform: translateX(50%);
+      box-shadow: 0 7px 18px rgba(0, 0, 0, 0.2);
     }
     section {
       padding: clamp(20px, 3.5vw, 30px);
@@ -409,6 +443,42 @@
       font-size: 19px;
     }
     h2 i { color: #35815c; font-size: 17px; }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e8eee8;
+    }
+    .section-heading h2 {
+      flex: 1;
+      min-width: 0;
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+    .share-button {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 13px;
+      border: 0;
+      border-radius: 10px;
+      background: #153d32;
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .share-button:hover { background: #226248; transform: translateY(-1px); }
+    .share-button:disabled { cursor: wait; opacity: 0.7; transform: none; }
     .score-box {
       padding: 24px;
       border-color: #d1e8d7;
@@ -431,6 +501,12 @@
     .info-note { padding: 14px 16px; border: 1px solid #e7ece5; border-radius: 12px; }
     .sub-group { padding: 16px; border-radius: 15px; }
     .expand-btn { padding: 11px 14px; border-radius: 10px; }
+    .expand-btn {
+      border-color: #153d32;
+      background: #153d32;
+      color: #fff;
+    }
+    .expand-btn:hover { background: #226248; }
     table {
       display: block;
       overflow-x: auto;
@@ -457,11 +533,30 @@
       font-size: 13px;
       font-weight: 700;
     }
+    .share-status {
+      position: fixed;
+      z-index: 10;
+      right: 18px;
+      bottom: 18px;
+      max-width: min(440px, calc(100vw - 36px));
+      padding: 13px 16px;
+      border: 1px solid #dce8df;
+      border-radius: 12px;
+      background: #fff;
+      color: #193e31;
+      font-size: 14px;
+      box-shadow: 0 12px 35px rgba(20, 61, 48, 0.18);
+    }
+    .share-status:empty { display: none; }
+    .share-status a { display: inline-block; margin-left: 8px; }
     @media (max-width: 640px) {
       main { padding: 16px 14px; }
       header { border-radius: 22px; }
-      .hero-content { flex-direction: column-reverse; align-items: flex-start; gap: 20px; margin-top: 24px; }
-      .portrait-frame { flex-basis: 132px; width: 132px; height: 132px; }
+      .hero-top { flex-wrap: wrap; }
+      .hero-date { margin-left: auto; }
+      .hero-share { order: 3; }
+      .hero-content { flex-direction: column-reverse; align-items: flex-start; gap: 24px; margin-top: 24px; }
+      .portrait-frame { flex-basis: 176px; width: 176px; height: 176px; }
       .hero-date { font-size: 11px; }
       .badge-row { gap: 7px; }
       .badge { font-size: 12px; }
@@ -473,6 +568,9 @@
       .sub-group { padding: 11px; }
       .sub-group-title { gap: 8px; font-size: 13px; }
       table { font-size: 13px; }
+      .section-heading { align-items: flex-start; }
+      .share-button { min-height: 38px; padding: 8px 10px; font-size: 12px; }
+      .share-button .share-label { display: none; }
     }
     @media print {
       body { background: white; }
@@ -488,6 +586,7 @@
     <div class="hero-top">
       <span class="brand-mark"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
       <span>शिवराज · नवोदय २०२६</span>
+      <button class="hero-share" type="button" onclick="shareReport()"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> अहवाल शेअर करा</button>
       <span class="hero-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> २८ नोव्हेंबर २०२६</span>
     </div>
     <div class="hero-content">
@@ -503,6 +602,7 @@
       </div>
       <div class="portrait-frame">
         <img class="portrait" src="profilepic.png" alt="शिवराज संजय चौधरी यांचा फोटो">
+        <span class="winner-badge"><i class="fa-solid fa-trophy" aria-hidden="true"></i> विजेता</span>
       </div>
     </div>
   </header>
@@ -533,9 +633,6 @@
       </div>
     </div>
 
-    <div class="info-note">
-      💡 <b>टीप:</b> हा प्राथमिक अंदाज आहे. नवोदय विद्यालयाची अधिकृत उत्तरतालिका (Answer Key) आणि मूळ OMR शीट आल्यावरच अंतिम गुण पक्के होतील.
-    </div>
   </section>
 
   <section>
@@ -676,7 +773,7 @@
         <tr class="hidden-row"><td>19</td><td>C</td><td>C</td><td class="good">✓</td></tr>
         <tr class="hidden-row"><td>20</td><td>D</td><td>D</td><td class="good">✓</td></tr>
       </table>
-      <button type="button" class="expand-btn" onclick="toggleRows('tbl-1', this)">🔽 सर्व २० प्रश्न पहा (आणखी १५ प्रश्न)</button>
+      <button type="button" class="expand-btn" onclick="toggleRows('tbl-1', this)"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i> सर्व २० प्रश्न पहा (आणखी १५ प्रश्न)</button>
     </div>
 
     <!-- Section 2: EVS -->
@@ -708,7 +805,7 @@
         <tr class="hidden-row"><td>39</td><td>A</td><td>A</td><td class="good">✓</td></tr>
         <tr class="hidden-row"><td>40</td><td>C</td><td>C</td><td class="good">✓</td></tr>
       </table>
-      <button type="button" class="expand-btn" onclick="toggleRows('tbl-2', this)">🔽 सर्व २० प्रश्न पहा (आणखी १५ प्रश्न)</button>
+      <button type="button" class="expand-btn" onclick="toggleRows('tbl-2', this)"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i> सर्व २० प्रश्न पहा (आणखी १५ प्रश्न)</button>
     </div>
 
     <!-- Section 3: Maths -->
@@ -740,7 +837,7 @@
         <tr class="hidden-row"><td>59</td><td>A</td><td>A</td><td class="good">✓</td></tr>
         <tr class="hidden-row"><td>60</td><td>B</td><td>B</td><td class="good">✓</td></tr>
       </table>
-      <button type="button" class="expand-btn" onclick="toggleRows('tbl-3', this)">🔽 सर्व २० प्रश्न पहा (आणखी १५ प्रश्न)</button>
+      <button type="button" class="expand-btn" onclick="toggleRows('tbl-3', this)"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i> सर्व २० प्रश्न पहा (आणखी १५ प्रश्न)</button>
     </div>
 
     <!-- Section 4: Marathi -->
@@ -772,7 +869,7 @@
         <tr class="hidden-row"><td>79</td><td>C</td><td>C</td><td class="good">✓</td></tr>
         <tr class="hidden-row"><td>80</td><td>B</td><td>B</td><td class="good">✓</td></tr>
       </table>
-      <button type="button" class="expand-btn" onclick="toggleRows('tbl-4', this)">🔽 सर्व २० प्रश्न पहा (आणखी १५ प्रश्न)</button>
+      <button type="button" class="expand-btn" onclick="toggleRows('tbl-4', this)"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i> सर्व २० प्रश्न पहा (आणखी १५ प्रश्न)</button>
     </div>
   </section>
 
@@ -791,7 +888,312 @@
 
 </main>
 
+<div class="share-status" id="share-status" role="status" aria-live="polite"></div>
+
 <script>
+  const liveSiteUrl = 'https://project-bharat.github.io/shivrajchaoudhari/';
+
+  function showShareStatus(message, whatsappUrl) {
+    const status = document.getElementById('share-status');
+    status.replaceChildren(document.createTextNode(message));
+
+    if (whatsappUrl) {
+      const link = document.createElement('a');
+      link.href = whatsappUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'WhatsApp';
+      status.append(link);
+    }
+
+    window.clearTimeout(showShareStatus.timeoutId);
+    showShareStatus.timeoutId = window.setTimeout(() => status.replaceChildren(), 8000);
+  }
+
+  function getSectionShareDetails(section, index) {
+    const title = section.querySelector('h2').textContent.trim();
+    const subjectCards = section.querySelectorAll('.sub-card');
+
+    if (index === 0) {
+      return {
+        title,
+        lines: [
+          'जवाहर नवोदय विद्यालय प्रवेश परीक्षा · इयत्ता ६ वी',
+          'निवडीची खूप चांगली शक्यता'
+        ],
+        score: '93.75 / 100'
+      };
+    }
+
+    if (subjectCards.length) {
+      return {
+        title,
+        lines: Array.from(subjectCards, card => {
+          const subject = card.querySelector('.row b').textContent.trim();
+          const marks = card.querySelector('.sub-marks').textContent.trim();
+          const correct = card.querySelector('.muted').textContent.trim();
+          return `${subject} — ${marks} (${correct})`;
+        })
+      };
+    }
+
+    if (index === 1) {
+      return { title, lines: ['विषयनिहाय गुणांचा तपशील पहा.'] };
+    }
+
+    if (index === 2) {
+      const answers = Array.from(section.querySelectorAll('tr')).slice(1).map(row =>
+        Array.from(row.cells, cell => cell.textContent.trim()).join(' · ')
+      );
+      return { title, lines: answers };
+    }
+
+    if (index === 3) {
+      return {
+        title,
+        lines: [
+          `खात्री केलेली उत्तरे: ${document.querySelectorAll('.check-item input:checked').length} / 3`,
+          `सध्याचा अंदाज: ${document.getElementById('result').textContent}`
+        ]
+      };
+    }
+
+    if (index === 4) {
+      const totals = Array.from(document.querySelectorAll('.sub-group-title')).map(group =>
+        group.textContent.trim().replace(/\s+/g, ' ')
+      );
+      return { title, lines: ['एकूण ८० प्रश्न · चार विषय', ...totals] };
+    }
+
+    return {
+      title,
+      lines: Array.from(section.querySelectorAll('p'))
+        .map(paragraph => paragraph.textContent.trim())
+        .filter(Boolean)
+        .slice(0, 3)
+    };
+  }
+
+  function drawWrappedText(context, text, x, y, maxWidth, lineHeight, maxLines) {
+    const words = text.split(/\s+/);
+    let line = '';
+    let lines = 0;
+
+    for (let index = 0; index < words.length; index += 1) {
+      const candidate = line ? `${line} ${words[index]}` : words[index];
+      if (context.measureText(candidate).width > maxWidth && line) {
+        context.fillText(line, x, y);
+        y += lineHeight;
+        lines += 1;
+        line = words[index];
+        if (lines >= maxLines - 1) {
+          let remaining = [line, ...words.slice(index + 1)].join(' ');
+          while (context.measureText(`${remaining}…`).width > maxWidth && remaining.length > 1) {
+            remaining = remaining.slice(0, -1);
+          }
+          context.fillText(`${remaining}…`, x, y);
+          return y + lineHeight;
+        }
+      } else {
+        line = candidate;
+      }
+    }
+
+    if (line) {
+      context.fillText(line, x, y);
+      y += lineHeight;
+    }
+    return y;
+  }
+
+  async function createShareCard(details) {
+    await document.fonts.ready;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 630;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Canvas is unavailable in this browser.');
+
+    const background = context.createLinearGradient(0, 0, 1200, 630);
+    background.addColorStop(0, '#123b31');
+    background.addColorStop(1, '#276a51');
+    context.fillStyle = background;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+
+    context.fillStyle = 'rgba(255,255,255,0.08)';
+    context.beginPath();
+    context.arc(1040, 80, 260, 0, Math.PI * 2);
+    context.fill();
+
+    context.fillStyle = '#e9c879';
+    context.font = "700 24px 'Nirmala UI', 'Noto Sans Devanagari', sans-serif";
+    context.fillText('जवाहर नवोदय विद्यालय प्रवेश परीक्षा', 72, 76);
+
+    context.fillStyle = '#ffffff';
+    context.font = "800 48px 'Nirmala UI', 'Noto Sans Devanagari', sans-serif";
+    context.fillText('शिवराज संजय चौधरी', 72, 158);
+    context.font = "500 24px 'Nirmala UI', 'Noto Sans Devanagari', sans-serif";
+    context.fillStyle = 'rgba(255,255,255,0.82)';
+    context.fillText('इयत्ता ६ वी · प्रवेश परीक्षा निकाल', 72, 205);
+
+    context.fillStyle = 'rgba(255,255,255,0.12)';
+    context.beginPath();
+    context.roundRect(72, 250, 720, 278, 24);
+    context.fill();
+
+    let y = 298;
+    context.fillStyle = '#e9c879';
+    context.font = "700 25px 'Nirmala UI', 'Noto Sans Devanagari', sans-serif";
+    y = drawWrappedText(context, details.title, 104, y, 650, 37, 2);
+
+    if (details.score) {
+      context.fillStyle = '#ffffff';
+      context.font = "800 64px 'Nirmala UI', 'Noto Sans Devanagari', sans-serif";
+      context.fillText(details.score, 104, y + 54);
+      y += 86;
+    }
+
+    context.fillStyle = 'rgba(255,255,255,0.94)';
+    context.font = "500 22px 'Nirmala UI', 'Noto Sans Devanagari', sans-serif";
+    const availableLines = details.lines.slice(0, details.score ? 2 : 5);
+    for (const line of availableLines) {
+      y = drawWrappedText(context, line, 104, y + 18, 650, 32, 2);
+    }
+
+    const portrait = document.querySelector('.portrait');
+    if (!portrait.complete || !portrait.naturalWidth) {
+      await new Promise((resolve, reject) => {
+        portrait.addEventListener('load', resolve, { once: true });
+        portrait.addEventListener('error', () => reject(new Error('The student photo could not be loaded.')), { once: true });
+      });
+    }
+
+    context.save();
+    context.beginPath();
+    context.roundRect(858, 174, 270, 310, 24);
+    context.clip();
+    const imageRatio = portrait.naturalWidth / portrait.naturalHeight;
+    const targetRatio = 270 / 310;
+    let cropWidth = portrait.naturalWidth;
+    let cropHeight = portrait.naturalHeight;
+    let cropX = 0;
+    let cropY = 0;
+    if (imageRatio > targetRatio) {
+      cropWidth = portrait.naturalHeight * targetRatio;
+      cropX = (portrait.naturalWidth - cropWidth) / 2;
+    } else {
+      cropHeight = portrait.naturalWidth / targetRatio;
+      cropY = portrait.naturalHeight * 0.18;
+      cropY = Math.min(cropY, portrait.naturalHeight - cropHeight);
+    }
+    context.drawImage(portrait, cropX, cropY, cropWidth, cropHeight, 858, 174, 270, 310);
+    context.restore();
+
+    context.fillStyle = '#e9c879';
+    context.beginPath();
+    context.roundRect(914, 466, 158, 48, 24);
+    context.fill();
+    context.fillStyle = '#3c3011';
+    context.font = "800 21px 'Nirmala UI', 'Noto Sans Devanagari', sans-serif";
+    context.textAlign = 'center';
+    context.fillText('विजेता', 993, 497);
+    context.textAlign = 'left';
+
+    context.fillStyle = 'rgba(255,255,255,0.76)';
+    context.font = '500 18px system-ui, sans-serif';
+    context.fillText(liveSiteUrl, 72, 586);
+
+    return new Promise((resolve, reject) => {
+      canvas.toBlob(blob => {
+        if (blob) resolve(blob);
+        else reject(new Error('Could not create the share image.'));
+      }, 'image/png');
+    });
+  }
+
+  function downloadShareCard(blob, title) {
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = `${title.replace(/[^\p{L}\p{N}-]+/gu, '-')}-shivraj.png`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+  }
+
+  function whatsappUrl(caption) {
+    return `https://wa.me/?text=${encodeURIComponent(caption)}`;
+  }
+
+  async function shareSection(button) {
+    const section = button.closest('section');
+    const index = Array.from(document.querySelectorAll('main > section')).indexOf(section);
+    const details = getSectionShareDetails(section, index);
+    const captionLines = [
+      `${details.title} · शिवराज संजय चौधरी`,
+      ...details.lines,
+      ...(details.score ? [details.score] : []),
+      '',
+      liveSiteUrl
+    ];
+    const caption = captionLines.join('\n');
+    button.disabled = true;
+
+    try {
+      const blob = await createShareCard(details);
+      const file = new File([blob], 'shivraj-result.png', { type: 'image/png' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ title: details.title, text: caption, files: [file] });
+        showShareStatus('शेअर कार्ड तयार आहे. WhatsApp किंवा Snapchat निवडा.');
+      } else {
+        downloadShareCard(blob, details.title);
+        showShareStatus('शेअर कार्ड डाउनलोड झाले. WhatsApp वर शेअर करण्यासाठी:', whatsappUrl(caption));
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        console.error('Could not share this result section.', error);
+        showShareStatus('शेअर कार्ड तयार करता आले नाही. कृपया पुन्हा प्रयत्न करा.');
+      }
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function shareReport() {
+    const caption = `शिवराज संजय चौधरी · जवाहर नवोदय विद्यालय प्रवेश परीक्षा · इयत्ता ६ वी\nगुण: 93.75 / 100\nनिवडीची खूप चांगली शक्यता\n\n${liveSiteUrl}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'शिवराजचा नवोदय परीक्षा निकाल', text: caption });
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(caption);
+        showShareStatus('अहवालाची लिंक आणि मजकूर कॉपी झाला.');
+      } else {
+        showShareStatus('अहवाल WhatsApp वर शेअर करा:', whatsappUrl(caption));
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        console.error('Could not share the report.', error);
+        showShareStatus('अहवाल शेअर करता आला नाही. कृपया पुन्हा प्रयत्न करा.');
+      }
+    }
+  }
+
+  document.querySelectorAll('main > section').forEach((section, index) => {
+    const heading = section.querySelector('h2');
+    if (!heading) return;
+
+    const headingRow = document.createElement('div');
+    headingRow.className = 'section-heading';
+    const shareButton = document.createElement('button');
+    shareButton.type = 'button';
+    shareButton.className = 'share-button';
+    shareButton.setAttribute('aria-label', `${heading.textContent.trim()} WhatsApp किंवा Snapchat वर शेअर करा`);
+    shareButton.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><i class="fa-brands fa-snapchat" aria-hidden="true"></i><span class="share-label">शेअर करा</span>';
+    shareButton.addEventListener('click', () => shareSection(shareButton));
+    heading.before(headingRow);
+    headingRow.append(heading, shareButton);
+    section.dataset.shareIndex = String(index);
+  });
+
   function calc() {
     let n = document.querySelectorAll('input[type="checkbox"]:checked').length;
     document.getElementById('result').textContent = (90 + 1.25 * n).toFixed(2) + ' / 100';
@@ -811,10 +1213,10 @@
 
     if (isExpanded) {
       btn.setAttribute('data-expanded', 'false');
-      btn.textContent = '🔽 सर्व २० प्रश्न पहा (आणखी १५ प्रश्न)';
+      btn.innerHTML = '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i> सर्व २० प्रश्न पहा (आणखी १५ प्रश्न)';
     } else {
       btn.setAttribute('data-expanded', 'true');
-      btn.textContent = '🔼 कमी प्रश्न पहा (फक्त पहिले ५)';
+      btn.innerHTML = '<i class="fa-solid fa-chevron-up" aria-hidden="true"></i> कमी प्रश्न पहा (फक्त पहिले ५)';
     }
   }
 </script>

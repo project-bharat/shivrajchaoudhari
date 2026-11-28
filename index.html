@@ -397,9 +397,9 @@
     }
     .portrait-frame {
       position: relative;
-      flex: 0 0 224px;
-      width: 224px;
-      height: 224px;
+      flex: 0 0 300px;
+      width: 300px;
+      height: 300px;
       padding: 7px;
       border: 1px solid rgba(255, 255, 255, 0.48);
       border-radius: 24px;
@@ -563,7 +563,7 @@
       .hero-top { flex-wrap: wrap; }
       .hero-date { margin-left: auto; }
       .hero-content { flex-direction: column-reverse; align-items: flex-start; gap: 24px; margin-top: 24px; }
-      .portrait-frame { flex-basis: 176px; width: 176px; height: 176px; }
+      .portrait-frame { flex-basis: auto; width: min(240px, 100%); height: auto; aspect-ratio: 1; }
       .hero-date { font-size: 11px; }
       .exam-row { flex-wrap: wrap; }
       .badge-row { gap: 7px; }
@@ -674,7 +674,7 @@
       header { box-shadow: none; }
       section { box-shadow: none; }
     }
-  </style>
+   .wrong-detail {border:1px solid rgba(127,117,191,.25);border-radius:12px;margin:10px 0;overflow:hidden;background:#fff;} .wrong-detail summary {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;cursor:pointer;list-style:none;} .wrong-detail summary::-webkit-details-marker{display:none;} .wrong-detail summary small{display:block;margin-top:4px;} .wrong-detail[open] summary i{transform:rotate(180deg);} .solution{padding:14px;border-top:1px solid rgba(127,117,191,.2);background:rgba(202,141,217,.08);} .answer-kpis{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center;} .answer-kpis .good{background:rgba(202,141,217,.15);padding:4px 8px;border-radius:8px;white-space:nowrap;} .sub-group-title{flex-wrap:wrap;} </style>
 </head>
 <body>
 <main>
@@ -726,10 +726,6 @@
         <span>📊 एकूण गुण</span>
         <b>96.25 / 100</b>
       </div>
-      <div class="kpi-box kpi-amber">
-        <span>✅ OMR खात्री केलेली उत्तरे</span>
-        <b>3 प्रश्न</b>
-      </div>
     </div>
 
   </section>
@@ -776,32 +772,10 @@
 
   <section>
     <h2><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> चुकलेले ३ प्रश्न</h2>
-    <table>
-      <tr>
-        <th>प्रश्न क्र.</th>
-        <th>लिहिलेले उत्तर</th>
-        <th>बरोबर उत्तर</th>
-        <th style="text-align:left">थोडक्यात कारण</th>
-      </tr>
-      <tr>
-        <td><b>22</b></td>
-        <td class="bad">C</td>
-        <td class="good">D</td>
-        <td style="text-align:left">कन्याकुमारी</td>
-      </tr>
-      <tr>
-        <td><b>30</b></td>
-        <td class="bad">D</td>
-        <td class="good">C</td>
-        <td style="text-align:left">फुलकारी – पंजाब</td>
-      </tr>
-      <tr>
-        <td><b>34</b></td>
-        <td class="bad">D</td>
-        <td class="good">A</td>
-        <td style="text-align:left">पोंगल – हिवाळा</td>
-      </tr>
-    </table>
+    <p class="muted">प्रश्नावर क्लिक करून स्पष्टीकरण पहा. प्रश्नांचा आशय उपलब्ध उत्तरांवरून मांडला आहे; मूळ प्रश्नपत्रिकेतील शब्दशः मजकूर उपलब्ध नाही.</p>
+    <details class="wrong-detail"><summary><span><b>प्रश्न 22 · कन्याकुमारी</b><small>लिहिलेले: <b class="bad">C</b> · बरोबर: <b class="good">D</b></small></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="solution"><b>भारताच्या मुख्य भूमीचे सर्वात दक्षिणेकडील टोक कोणते?</b><p class="good">योग्य उत्तर: D – कन्याकुमारी</p><p>कन्याकुमारी हे तमिळनाडूमधील भारताच्या मुख्य भूमीचे दक्षिण टोक आहे. संपूर्ण भारताचे दक्षिण टोक मात्र इंदिरा पॉइंट आहे.</p></div></details>
+    <details class="wrong-detail"><summary><span><b>प्रश्न 30 · फुलकारी – पंजाब</b><small>लिहिलेले: <b class="bad">D</b> · बरोबर: <b class="good">C</b></small></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="solution"><b>फुलकारी ही पारंपरिक भरतकाम कला कोणत्या राज्याशी संबंधित आहे?</b><p class="good">योग्य उत्तर: C – फुलकारी – पंजाब</p><p>फुलकारी हे पंजाबचे पारंपरिक रंगीबेरंगी फुलांच्या नक्षीचे भरतकाम आहे.</p></div></details>
+    <details class="wrong-detail"><summary><span><b>प्रश्न 34 · पोंगल – हिवाळा</b><small>लिहिलेले: <b class="bad">D</b> · बरोबर: <b class="good">A</b></small></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="solution"><b>पोंगल हा सण कोणत्या ऋतूत साजरा केला जातो?</b><p class="good">योग्य उत्तर: A – पोंगल – हिवाळा</p><p>पोंगल हा तमिळनाडूतील कापणीचा सण आहे. तो जानेवारीच्या मध्यात, हिवाळ्यात साजरा होतो.</p></div></details>
   </section>
 
   <section>
@@ -812,7 +786,7 @@
     <div class="sub-group">
       <div class="sub-group-title">
         <span>🧠 १. मानसिक क्षमता (प्रश्न 1 ते 20)</span>
-        <span class="good">20/20 बरोबर</span>
+        <div class="answer-kpis"><span class="good">20/20 बरोबर</span><span class="sub-marks">25/25 गुण</span></div>
       </div>
       <table id="tbl-1">
         <tr><th>प्रश्न</th><th>लिहिलेले</th><th>बरोबर</th><th>निकाल</th></tr>
@@ -844,7 +818,7 @@
     <div class="sub-group">
       <div class="sub-group-title">
         <span>🌍 २. परिसर अभ्यास (प्रश्न 21 ते 40)</span>
-        <span class="good">17/20 बरोबर</span>
+        <div class="answer-kpis"><span class="good">17/20 बरोबर</span><span class="sub-marks">21.25/25 गुण</span></div>
       </div>
       <table id="tbl-2">
         <tr><th>प्रश्न</th><th>लिहिलेले</th><th>बरोबर</th><th>निकाल</th></tr>
@@ -876,7 +850,7 @@
     <div class="sub-group">
       <div class="sub-group-title">
         <span>🔢 ३. अंकगणित (प्रश्न 41 ते 60)</span>
-        <span class="good">20/20 बरोबर</span>
+        <div class="answer-kpis"><span class="good">20/20 बरोबर</span><span class="sub-marks">25/25 गुण</span></div>
       </div>
       <table id="tbl-3">
         <tr><th>प्रश्न</th><th>लिहिलेले</th><th>बरोबर</th><th>निकाल</th></tr>
@@ -908,7 +882,7 @@
     <div class="sub-group">
       <div class="sub-group-title">
         <span>📖 ४. मराठी भाषा (प्रश्न 61 ते 80)</span>
-        <span class="good">20/20 बरोबर</span>
+        <div class="answer-kpis"><span class="good">20/20 बरोबर</span><span class="sub-marks">25/25 गुण</span></div>
       </div>
       <table id="tbl-4">
         <tr><th>प्रश्न</th><th>लिहिलेले</th><th>बरोबर</th><th>निकाल</th></tr>
@@ -1006,9 +980,7 @@
     }
 
     if (index === 2) {
-      const answers = Array.from(section.querySelectorAll('tr')).slice(1).map(row =>
-        Array.from(row.cells, cell => cell.textContent.trim()).join(' · ')
-      );
+      const answers = Array.from(section.querySelectorAll('.wrong-detail summary'), row => row.textContent.trim().replace(/\s+/g, ' '));
       return { title, lines: answers };
     }
 
